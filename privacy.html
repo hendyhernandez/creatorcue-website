@@ -37,7 +37,7 @@
       <div class="wrap">
         <h1>Privacy Policy</h1>
         <p>How CreatorCue handles your information: what stays on your phone, what our server stores, and the choices you have.</p>
-        <div class="doc-meta"><span>Effective 28 November 2026</span><span>NextFrame Studio, Australia</span></div>
+        <div class="doc-meta"><span>Effective 29 November 2026</span><span>NextFrame Studio, Australia</span></div>
       </div>
     </div>
     <div class="wrap doc">
@@ -52,6 +52,8 @@
           <li><a href="#bonus">Bonus recordings from ads</a></li>
           <li><a href="#my-vault">My Vault</a></li>
           <li><a href="#support">Customer Support</a></li>
+          <li><a href="#messages">Messages, notifications and feedback</a></li>
+          <li><a href="#devices">Signed-in devices</a></li>
           <li><a href="#ads">Ads and consent</a></li>
           <li><a href="#permissions">Permissions</a></li>
           <li><a href="#providers">Service providers</a></li>
@@ -139,6 +141,23 @@
   <li>If you email us instead, we receive your email address and what you choose to include.</li>
 </ul>
 
+<h2 id="messages">Messages, notifications and feedback</h2>
+<ul>
+  <li><strong>Messages from CreatorCue:</strong> announcements we send appear in the app's Message Center. We record which messages you have read, so the app can show unread ones.</li>
+  <li><strong>Notifications:</strong> the app keeps a history of notifications about your account (for example Customer Support replies, Premium and voucher changes, bonus recordings and sign-ins on a new device). Your notification settings and app language are stored with your account, so they are the same on every device.</li>
+  <li><strong>Push notifications:</strong> if you allow notifications, your phone's push token (from Firebase Cloud Messaging, a Google service), the app version and which signed-in device it belongs to are stored so we can send them. A push contains a short title and text, never the content of a support reply. You can switch notifications, or single categories, off in the app or in Android settings.</li>
+  <li><strong>Feedback and feature ideas:</strong> what you send in Feedback &amp; ideas, its status and our reply are stored with your account.</li>
+  <li><strong>How long we keep it:</strong> deleted automatically no more than 12 months after the last update, or when you delete your account.</li>
+</ul>
+
+<h2 id="devices">Signed-in devices</h2>
+<ul>
+  <li>An account can be signed in on at most 2 devices.</li>
+  <li>For each signed-in device we store a scrambled device identifier, the device name (its model), the app version, a scrambled sign-in code, when it signed in and when it was last used.</li>
+  <li>Settings → Privacy &amp; Security → Manage devices shows them; signing out removes the device.</li>
+  <li><strong>How long we keep it:</strong> no more than 12 months after the last update, or until you sign out of the device or delete your account.</li>
+</ul>
+
 <h2 id="ads">Ads and consent</h2>
 <p>On the free plan, CreatorCue shows ads from Google AdMob. Its SDK may process device identifiers such as the advertising ID, IP address, approximate location, ad interactions and diagnostics. Where required, the app asks for your consent through Google's consent tool before personalised ads are shown. Google's processing of ad data is described in <a href="https://policies.google.com/technologies/partner-sites">Google's partner-site policy</a>. You can reset or delete your advertising ID in Android settings.</p>
 
@@ -146,6 +165,7 @@
 <ul>
   <li><strong>Camera:</strong> to show the live preview and record when you choose to record.</li>
   <li><strong>Microphone:</strong> to record audio with your video.</li>
+  <li><strong>Notifications:</strong> to show notifications, only if you allow them.</li>
   <li><strong>Photos and videos:</strong> CreatorCue uses Android's photo picker, which gives the app only the items you select (for My Vault or support screenshots).</li>
 </ul>
 
@@ -154,6 +174,7 @@
 <ul>
   <li><strong>Firebase Authentication</strong> for sign-in and account security (<a href="https://firebase.google.com/support/privacy">Firebase privacy information</a>).</li>
   <li><strong>Google Cloud</strong> (Cloud Firestore, Cloud Storage, Cloud Functions) in Sydney for the server data described above.</li>
+  <li><strong>Firebase Cloud Messaging</strong> to deliver push notifications.</li>
   <li><strong>Google Play Billing</strong> for subscriptions and payments.</li>
   <li><strong>Google AdMob</strong> for ads on the free plan.</li>
 </ul>
@@ -170,6 +191,7 @@
   <li><strong>My Vault files:</strong> until you delete them or your account.</li>
   <li><strong>Support conversations and screenshots:</strong> 12 months after the last activity, or when you delete your account.</li>
   <li><strong>Recording allowance and Premium records:</strong> deleted automatically no more than 12 months after the last update. The purchase token is deleted when you delete your account.</li>
+  <li><strong>Notification history and settings, push tokens, read state of messages, feedback, signed-in devices:</strong> deleted automatically no more than 12 months after the last update, or when you delete your account.</li>
   <li><strong>Administrator access records:</strong> up to 12 months.</li>
   <li><strong>Server logs:</strong> about 30 days.</li>
   <li><strong>Scripts and videos on your phone:</strong> until you delete them, clear the app's data or uninstall it (videos in your Gallery are your files and are deleted separately).</li>
@@ -181,7 +203,10 @@
   <li>your sign-in account;</li>
   <li>your My Vault files;</li>
   <li>your support conversations and screenshots;</li>
-  <li>your Premium link and purchase token.</li>
+  <li>your Premium link and purchase token;</li>
+  <li>your notification history, notification settings and push registrations;</li>
+  <li>your feedback and feature ideas;</li>
+  <li>your signed-in devices list and the read state of messages.</li>
 </ul>
 <p>Deleting your account doesn't cancel a Google Play subscription; cancel it in Google Play → Payments &amp; subscriptions → Subscriptions.</p>
 <p>To stop the free allowance being claimed again by deleting and re-creating an account, we keep the scrambled key and monthly counts for up to 12 months. These records don't contain your email address.</p>
