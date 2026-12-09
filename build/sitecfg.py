@@ -10,9 +10,9 @@ LANGS = ("en", "id")
 LOCALE = {"en": "en_AU", "id": "id_ID"}
 HTML_LANG = {"en": "en", "id": "id"}
 
-# Google AdSense. Leave empty until the Owner has an approved AdSense account and a real ad unit.
-# While empty, no AdSense code is loaded and the slot takes no space (add ?ad-preview=1 to see where it sits).
-ADSENSE = {"client": "", "slot_top": "", "slot_content": ""}
+# Google AdSense. The client ID may be set for site-ownership verification before approval.
+# Ad units stay disabled until a real slot ID is configured; the prepared ad band remains off.
+ADSENSE = {"client": "ca-pub-4356788422601548", "slot_top": "", "slot_content": ""}
 # Setting both values also publishes the prepared advertising disclosure in the website part of the Privacy Policy
 # (build/pages/<lang>/ads-disclosure-on.html) instead of the "no ads" text (ads-disclosure-off.html).
 
