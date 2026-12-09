@@ -135,8 +135,8 @@
   }
 
   // ---------------------------------------------------------------- AdSense (only when the Owner has configured it)
-  var band = document.querySelector('.ad-band[data-ad-state="on"] ins.adsbygoogle');
-  if (band) { try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) { /* ad blocked: the band hides itself */ } }
+  var bands = document.querySelectorAll('.ad-band[data-ad-state="on"] ins.adsbygoogle');
+  [].forEach.call(bands, function (slot) { try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) { /* ad blocked: the band hides itself */ } });
 
   // ---------------------------------------------------------------- contact form: composes an email, sends nothing itself
   var form = document.getElementById("enquiry");
