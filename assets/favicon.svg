@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <defs>
-    <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9af7ff"/><stop offset=".5" stop-color="#00c8ff"/><stop offset="1" stop-color="#0876df"/></linearGradient>
-    <linearGradient id="silver" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#8297ad"/></linearGradient>
+    <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a8fbff"/><stop offset=".48" stop-color="#00c8ff"/><stop offset="1" stop-color="#0876df"/></linearGradient>
+    <linearGradient id="silver" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".55" stop-color="#cbd7e2"/><stop offset="1" stop-color="#8297ad"/></linearGradient>
   </defs>
   <rect width="64" height="64" rx="14" fill="#050914"/>
-  <path d="M9 25V18Q9 8 19 8H27L54 27Q59 31 53 36L25 55Q13 63 10 51Z" fill="none" stroke="url(#cyan)" stroke-width="4" stroke-linejoin="round"/>
-  <path d="M23 19Q21 18 21 22V43Q21 47 25 45L47 33Q51 31 47 29Z" fill="url(#silver)" stroke="#f4fbff" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M7 25C8 15 16 9 26 10c6 0 10 3 15 6l14 9c6 4 6 11 0 15L38 51c-10 6-22 4-28-5-3-4-4-9-3-14z" fill="#07111e" stroke="url(#cyan)" stroke-width="3.2" stroke-linejoin="round"/>
+  <path d="m9 49 11-29c2-4 5-6 9-3l12 7 8-9 7 5-12 20c-2 4-6 5-10 3l-9-6-9 18c-2 4-6 5-9 3z" fill="url(#silver)" stroke="#f4fbff" stroke-width="1" stroke-linejoin="round"/>
 </svg>
