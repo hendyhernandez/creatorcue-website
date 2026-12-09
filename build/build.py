@@ -214,7 +214,7 @@ def favicon_svg():
             '<linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#8297ad"/></linearGradient></defs>'
             '<rect width="64" height="64" rx="14" fill="#050914"/>'
             '<path d="M12 25V15Q12 8 20 8H31L52 23Q57 27 51 32L24 53Q13 61 13 48Z" fill="none" stroke="url(#c)" stroke-width="4" stroke-linejoin="round"/>'
-            '<path d="M20 45L31 22Q33 18 37 21L46 27Q49 29 45 33L36 41Q33 44 30 41L26 38Z" fill="url(#s)"/></svg>\\n')
+            '<path d="M20 45L31 22Q33 18 37 21L46 27Q49 29 45 33L36 41Q33 44 30 41L26 38Z" fill="url(#s)"/></svg>\n')
 
 
 LOGO = logo_svg("lg")
@@ -379,6 +379,14 @@ def head(key, lang, bg_info, preload_hero):
         h = bg_info[preload_hero]
         pre = (f'<link rel="preload" as="image" type="image/avif" href="{h["small"]}.avif" media="(max-width: 760px)">'
                f'<link rel="preload" as="image" type="image/avif" href="{h["mid"]}.avif" media="(min-width: 761px)">')
+    ga4 = ""
+    if S.GA4_ID:
+        ga4 = (f'<script async src="https://www.googletagmanager.com/gtag/js?id={esc(S.GA4_ID)}"></script>\n'
+               '<script>\n  window.dataLayer = window.dataLayer || [];\n'
+               '  function gtag(){dataLayer.push(arguments); }\n'
+               "  gtag('js', new Date());\n"
+               f"  gtag('config', '{esc(S.GA4_ID)}');\n"
+               '</script>')
     ads = ""
     if key == "home" and S.ADSENSE["client"]:
         ads = (f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={esc(S.ADSENSE["client"])}" '
@@ -411,7 +419,7 @@ def head(key, lang, bg_info, preload_hero):
 {pre}<link rel="stylesheet" href="/assets/site.css?v={ASSET_V}">
 <link rel="stylesheet" href="/assets/bg.css?v={ASSET_V}">
 <script src="/assets/site.js?v={ASSET_V}" defer></script>
-{ads}<script type="application/ld+json">{json_ld(key, lang)}</script>
+{ga4}{ads}<script type="application/ld+json">{json_ld(key, lang)}</script>
 </head>'''
 
 
