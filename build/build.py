@@ -379,6 +379,14 @@ def head(key, lang, bg_info, preload_hero):
         h = bg_info[preload_hero]
         pre = (f'<link rel="preload" as="image" type="image/avif" href="{h["small"]}.avif" media="(max-width: 760px)">'
                f'<link rel="preload" as="image" type="image/avif" href="{h["mid"]}.avif" media="(min-width: 761px)">')
+    ga4 = ""
+    if S.GA4_ID:
+        ga4 = (f'<script async src="https://www.googletagmanager.com/gtag/js?id={esc(S.GA4_ID)}"></script>\\n'
+               '<script>\\n  window.dataLayer = window.dataLayer || [];\\n'
+               '  function gtag(){dataLayer.push(arguments); }\\n'
+               "  gtag('js', new Date());\\n"
+               f"  gtag('config', '{esc(S.GA4_ID)}');\\n"
+               '</script>')
     ads = ""
     if key == "home" and S.ADSENSE["client"]:
         ads = (f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={esc(S.ADSENSE["client"])}" '
@@ -411,7 +419,7 @@ def head(key, lang, bg_info, preload_hero):
 {pre}<link rel="stylesheet" href="/assets/site.css?v={ASSET_V}">
 <link rel="stylesheet" href="/assets/bg.css?v={ASSET_V}">
 <script src="/assets/site.js?v={ASSET_V}" defer></script>
-{ads}<script type="application/ld+json">{json_ld(key, lang)}</script>
+{ga4}{ads}<script type="application/ld+json">{json_ld(key, lang)}</script>
 </head>'''
 
 
