@@ -804,3 +804,16 @@ a:hover{color:#fff}
 .logo-lockup { width:clamp(150px,44vw,190px); height:auto; max-height:48px; object-fit:contain; object-position:left center; flex:none; }
 @media (min-width:421px) { .logo-lockup { width:clamp(190px,19vw,250px); max-height:58px; } }
 .brand:has(.logo-lockup) { min-width:0; flex:0 1 auto; }
+
+
+/* Official NextFrame N lettermark: matching the owner's approved master artwork. */
+.footer-brand .logo-mark { display:none; }
+.footer-brand .brand::before {
+  content:""; display:block; flex:0 0 46px; width:46px; height:46px;
+  background:url("/assets/nextframe-symbol.svg") center/contain no-repeat;
+  filter:drop-shadow(0 0 8px rgba(0,191,255,.28));
+}
+.logo-lockup { object-fit:contain; }
+@media (max-width:420px) {
+  .logo-lockup { width:clamp(150px,44vw,190px); max-height:48px; }
+}
