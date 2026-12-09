@@ -6,6 +6,8 @@
                                            (URL of a local server rooted at the repository, e.g. http://127.0.0.1:8765)
 """
 import html, json, re, subprocess, sys, xml.etree.ElementTree as ET
+
+sys.dont_write_bytecode = True
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -172,7 +174,45 @@ def static_checks():
     for f in ROOT.rglob("*.html"):
         if re.search(r"[\w.+-]+@gmail\.com", f.read_text()):
             fail(f"{f.relative_to(ROOT)}: contains a Gmail address")
+    for css in ("assets/site.css", "assets/bg.css"):
+        for u in re.findall(r'url\("?([^")]+)"?\)', (ROOT / css).read_text()):
+            if u.startswith("data:"):
+                continue
+            t = (ROOT / css).parent / u if not u.startswith("/") else ROOT / u.lstrip("/")
+            if not t.exists():
+                fail(f"{css}: missing {u}")
+    # the prepared AdSense disclosure carries Google's required statements, in both languages
+    for lang, needles in (("en", ("Third-party vendors, including Google, use cookies", "Google's use of advertising cookies",
+                                  "adssettings.google.com", "aboutads.info", "Google AdSense")),
+                          ("id", ("Vendor pihak ketiga, termasuk Google, menggunakan cookie", "Penggunaan cookie iklan oleh Google",
+                                  "adssettings.google.com", "aboutads.info", "Google AdSense"))):
+        text = (ROOT / "build" / "pages" / lang / "ads-disclosure-on.html").read_text()
+        for n in needles:
+            if n not in text:
+                fail(f"prepared AdSense disclosure ({lang}) lacks: {n}")
+        published = out_file(S.PAGES["privacy"][0 if lang == "en" else 1]).read_text()
+        active = bool(S.ADSENSE["client"] and S.ADSENSE["slot_top"])
+        if active != ("adssettings.google.com" in published):
+            fail(f"privacy ({lang}): advertising disclosure doesn't match the AdSense setting")
+    for f in ("assets/nextframe-logo.svg", "assets/favicon.svg"):
+        try:
+            r = ET.parse(ROOT / f).getroot()
+            if not r.get("viewBox") or r.tag != "{http://www.w3.org/2000/svg}svg":
+                fail(f"{f}: not a standalone SVG with a viewBox")
+        except ET.ParseError as e:
+            fail(f"{f}: invalid SVG ({e})")
+    if list(ROOT.rglob("__pycache__")) or list(ROOT.rglob("*.pyc")):
+        fail("Python cache files in the working tree")
+    tracked = subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True, text=True).stdout.split()
+    if any("__pycache__" in t or t.endswith(".pyc") for t in tracked):
+        fail("Python cache files are tracked by git")
+    for f in ("CNAME", ".nojekyll"):
+        if subprocess.run(["git", "diff", "--quiet", "origin/main", "--", f], cwd=ROOT).returncode:
+            fail(f"{f} differs from main")
     notes.append(f"{len(pages)} pages, {len(locs)} sitemap URLs checked")
+
+
+stats = {"pages": 0, "requests": 0, "images": 0, "backgrounds": 0, "touch_checked": 0}
 
 
 def browser_checks(base):
@@ -184,26 +224,71 @@ def browser_checks(base):
         b = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
         for label, (w, h) in sizes.items():
             ctx = b.new_context(viewport={"width": w, "height": h}, is_mobile=w < 800, has_touch=w < 800)
-            pg = ctx.new_page()
-            errors = []
-            pg.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
-            pg.on("pageerror", lambda e: errors.append(str(e)))
-            pg.on("requestfailed", lambda r: errors.append("request failed " + r.url))
+            errors, responses = [], {}
             for path in paths:
+                # A fresh tab with caching off for every page: each page must fetch its own assets, so every
+                # response (pages, CSS, fonts, images, backgrounds) is seen and its status checked.
+                pg = ctx.new_page()
+                ctx.new_cdp_session(pg).send("Network.setCacheDisabled", {"cacheDisabled": True})
+                pg.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
+                pg.on("pageerror", lambda e: errors.append(str(e)))
+                pg.on("requestfailed", lambda r: errors.append("request failed " + r.url))
+                pg.on("response", lambda r: responses.__setitem__(r.url.split("?")[0], r.status) if r.url.startswith(base) else None)
                 errors.clear()
-                pg.goto(base + path, wait_until="networkidle")
+                responses.clear()
+                resp = pg.goto(base + path, wait_until="networkidle")
+                stats["pages"] += 1
+                if resp.status != 200:
+                    fail(f"{label} {path}: HTTP {resp.status}")
+                # scroll through so lazy images and backgrounds load, then check what actually arrived
+                height = pg.evaluate("document.body.scrollHeight")
+                for y in range(0, height, max(300, h // 2)):
+                    pg.evaluate(f"window.scrollTo(0,{y})")
+                    pg.wait_for_timeout(40)
+                # the screenshot gallery scrolls sideways: swipe through it like a visitor so its lazy images load
+                for gi in range(pg.evaluate("document.querySelectorAll('.gallery').length")):
+                    pg.evaluate(f"document.querySelectorAll('.gallery')[{gi}].scrollIntoView({{block:'center'}})")
+                    width = pg.evaluate(f"document.querySelectorAll('.gallery')[{gi}].scrollWidth")
+                    for x in range(0, width + 200, 200):
+                        pg.evaluate(f"document.querySelectorAll('.gallery')[{gi}].scrollLeft={x}")
+                        pg.wait_for_timeout(60)
+                pg.wait_for_load_state("networkidle")
+                pg.wait_for_timeout(250)
+                for u, st in responses.items():
+                    stats["requests"] += 1
+                    if st >= 400:
+                        fail(f"{label} {path}: HTTP {st} for {u}")
+                broken = pg.evaluate("[...document.images].filter(i=>!(i.complete && i.naturalWidth>0)).map(i=>i.currentSrc||i.src)")
+                if broken:
+                    fail(f"{label} {path}: images not loaded {broken}")
+                stats["images"] += pg.evaluate("document.images.length")
+                # an image-set lists AVIF and WebP; the browser downloads one of them
+                for photo in pg.evaluate("""[...document.querySelectorAll('.bg-photo')].map(e=>getComputedStyle(e).backgroundImage)
+                        .filter(v=>v && v!=='none').map(v=>[...v.matchAll(/url\\(\"?([^\")]+)\"?\\)/g)].map(m=>m[1]).filter(u=>!u.startsWith('data:')))
+                        .filter(l=>l.length)"""):
+                    got = [responses.get(u.split("?")[0] if u.startswith("http") else base + u.split("?")[0]) for u in photo]
+                    if 200 not in got:
+                        fail(f"{label} {path}: background not loaded, candidates {photo} statuses {got}")
+                    stats["backgrounds"] += 1
                 over = pg.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
                 if over > 1:
                     fail(f"{label} {path}: horizontal overflow {over}px")
-                small = pg.evaluate("""[...document.querySelectorAll('a,button,select,input,textarea,summary')].filter(e=>{
+                # Touch targets: every control at least 44 x 44 px on phone widths. Only links inside running text
+                # (sentences, definition values, table cells, captions, legal prose) are exempt, as in WCAG 2.5.8.
+                small = pg.evaluate("""[...document.querySelectorAll('a[href],button,select,input,textarea,summary,[tabindex="0"]')].filter(e=>{
                     const r=e.getBoundingClientRect(); const cs=getComputedStyle(e);
-                    return r.width>0 && r.height>0 && cs.visibility!=='hidden' && e.closest('main,header') && !e.closest('.crumbs,.prose,.toc,p,dd,li,.fine')
-                      && (r.height<40 || r.width<40)}).map(e=>(e.textContent||e.name||'').trim().slice(0,30)+' '+Math.round(e.getBoundingClientRect().width)+'x'+Math.round(e.getBoundingClientRect().height))""")
-                if w < 800 and small:
-                    notes.append(f"{label} {path}: small touch targets {small[:4]}")
+                    return r.width>0 && r.height>0 && cs.visibility!=='hidden' && !e.closest('#site-nav:not(.open)') && !e.classList.contains('skip')
+                      && !e.closest('p, dd, td, figcaption, .prose li, .faq li, .help-list span')
+                      && (r.height<44 || r.width<44)}).map(e=>(e.textContent||e.name||'').trim().slice(0,30)+' '+Math.round(e.getBoundingClientRect().width)+'x'+Math.round(e.getBoundingClientRect().height))""")
+                if w < 800:
+                    stats["touch_checked"] += 1
+                    if small:
+                        fail(f"{label} {path}: touch targets under 44 px {small[:6]}")
                 if errors:
                     fail(f"{label} {path}: {errors}")
+                pg.close()
             # mobile menu
+            pg = ctx.new_page()
             if w < 1100:
                 pg.goto(base + "/", wait_until="networkidle")
                 pg.click(".nav-toggle")
@@ -253,6 +338,9 @@ def browser_checks(base):
         rctx.close()
         ctx.close()
         b.close()
+    notes.append(f"browser: {stats['pages']} page loads ({len(paths)} pages x {len(sizes)} viewports), "
+                 f"{stats['requests']} local responses checked, {stats['images']} images and {stats['backgrounds']} "
+                 f"photo backgrounds verified loaded, touch targets checked on {stats['touch_checked']} phone-width loads")
 
 
 if __name__ == "__main__":

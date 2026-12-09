@@ -13,6 +13,11 @@ HTML_LANG = {"en": "en", "id": "id"}
 # Google AdSense. Leave empty until the Owner has an approved AdSense account and a real ad unit.
 # While empty, no AdSense code is loaded and the slot takes no space (add ?ad-preview=1 to see where it sits).
 ADSENSE = {"client": "", "slot_top": ""}
+# Setting both values also publishes the prepared advertising disclosure in the website part of the Privacy Policy
+# (build/pages/<lang>/ads-disclosure-on.html) instead of the "no ads" text (ads-disclosure-off.html).
+
+# Effective date of the website part of the Privacy Policy. Set it to the publishing date when this goes live.
+WEBSITE_PRIVACY_EFFECTIVE = {"en": "9 December 2026", "id": "9 Desember 2026"}
 
 # key: (English URL path, Indonesian URL path, body template, nav item, background slots used on the page)
 PAGES = {

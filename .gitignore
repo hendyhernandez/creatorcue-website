@@ -1,0 +1,8 @@
+# Python cache from the site generator
+__pycache__/
+*.py[cod]
+
+# Local tooling
+.DS_Store
+Thumbs.db
+*.tmp

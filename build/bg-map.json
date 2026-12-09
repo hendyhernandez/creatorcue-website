@@ -1,12 +1,12 @@
 {
-  "_readme": "Map each section to one of the Owner's supplied background images in build/bg-src/. 'position' is the focal point on wide screens, 'position_mobile' on phones. Leave 'src' empty to show the section's CSS scene. Run python3 build/build.py after changing this file.",
+  "_readme": "Map each section to one of the Owner's supplied background images in build/bg-src/. Each image should be used for one section only, so pages don't repeat the same picture; sections without an image show a CSS scene drawn to match the hero image. 'position' is the focal point on wide screens, 'position_mobile' on phones. Run python3 build/build.py after changing this file.",
   "hero": {
     "src": "data-room-blue-corridor.png",
     "position": "50% 52%",
     "position_mobile": "24% 50%"
   },
   "services": {
-    "src": "data-room-blue-corridor.png",
+    "src": "",
     "position": "22% 38%",
     "position_mobile": "20% 40%"
   },
@@ -21,7 +21,7 @@
     "position_mobile": "50% 50%"
   },
   "about": {
-    "src": "data-room-blue-corridor.png",
+    "src": "",
     "position": "82% 30%",
     "position_mobile": "85% 35%"
   },
@@ -36,7 +36,7 @@
     "position_mobile": "50% 50%"
   },
   "cta": {
-    "src": "data-room-blue-corridor.png",
+    "src": "",
     "position": "50% 88%",
     "position_mobile": "50% 80%"
   }
