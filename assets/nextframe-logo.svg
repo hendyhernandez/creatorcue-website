@@ -1,1 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 190" role="img" aria-labelledby="brand-title"><title id="brand-title">NextFrame Studio — Know More. See Beyond.</title><defs><linearGradient id="nf-silver" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".48" stop-color="#d9e3ee"/><stop offset="1" stop-color="#71869c"/></linearGradient><linearGradient id="nf-cyan" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8ff7ff"/><stop offset=".48" stop-color="#00c8ff"/><stop offset="1" stop-color="#0876df"/></linearGradient><filter id="nf-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g transform="translate(12 18)" filter="url(#nf-glow)"><path d="M30 62V35Q30 12 54 12H95" fill="none" stroke="url(#nf-cyan)" stroke-width="10" stroke-linecap="round"/><path d="M30 62V35Q30 12 54 12H95L210 83Q230 96 211 111L80 193Q53 210 53 179Z" fill="none" stroke="url(#nf-cyan)" stroke-width="8" stroke-linejoin="round"/><path d="M75 166L121 75Q128 62 140 70L185 98Q197 106 185 117L151 145Q141 154 130 146L111 133Z" fill="url(#nf-silver)" stroke="#f4fbff" stroke-width="3" stroke-linejoin="round"/></g><path d="M248 26V164" stroke="#91dfff" stroke-opacity=".5" stroke-width="1.5"/><text x="282" y="91" fill="url(#nf-silver)" font-family="Arial,sans-serif" font-size="66" font-weight="800" letter-spacing="1">NEXTFRAME</text><path d="M292 113H385M650 113H742" stroke="#00bfff" stroke-width="2" filter="url(#nf-glow)"/><text x="515" y="139" text-anchor="middle" fill="#dce8f4" font-family="Arial,sans-serif" font-size="29" letter-spacing="20">STUDIO</text><text x="514" y="174" text-anchor="middle" fill="#d8e3ef" font-family="Arial,sans-serif" font-size="15" letter-spacing="8">KNOW MORE. SEE BEYOND.</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 190" role="img" aria-labelledby="brand-title">
+  <title id="brand-title">NextFrame Studio — Know More. See Beyond.</title>
+  <defs>
+    <linearGradient id="nf-silver" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset=".52" stop-color="#d9e3ee"/>
+      <stop offset="1" stop-color="#8297ad"/>
+    </linearGradient>
+    <linearGradient id="nf-cyan" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9af7ff"/>
+      <stop offset=".5" stop-color="#00c8ff"/>
+      <stop offset="1" stop-color="#0876df"/>
+    </linearGradient>
+    <filter id="nf-glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <g filter="url(#nf-glow)">
+    <path d="M30 65V45Q30 20 56 20H91L207 82Q228 94 207 108L91 170Q59 187 45 161L30 137Z"
+      fill="#07111e" fill-opacity=".32" stroke="url(#nf-cyan)" stroke-width="8" stroke-linejoin="round"/>
+    <path d="M83 58Q83 52 90 56L166 94Q177 100 166 106L90 145Q83 149 83 141Z"
+      fill="url(#nf-silver)" stroke="#f4fbff" stroke-width="2.5" stroke-linejoin="round"/>
+  </g>
+  <path d="M248 22V168" stroke="#91dfff" stroke-opacity=".5" stroke-width="1.5"/>
+  <text x="282" y="91" fill="url(#nf-silver)" font-family="Arial,sans-serif" font-size="66" font-weight="800" letter-spacing="1">NEXTFRAME</text>
+  <path d="M292 113H385M650 113H742" stroke="#00bfff" stroke-width="2" filter="url(#nf-glow)"/>
+  <text x="515" y="139" text-anchor="middle" fill="#dce8f4" font-family="Arial,sans-serif" font-size="29" letter-spacing="20">STUDIO</text>
+  <text x="514" y="174" text-anchor="middle" fill="#d8e3ef" font-family="Arial,sans-serif" font-size="15" letter-spacing="8">KNOW MORE. SEE BEYOND.</text>
+</svg>
