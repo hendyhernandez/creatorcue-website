@@ -798,3 +798,9 @@ a:hover{color:#fff}
 @media(max-width:760px){.ad-band-content .ad-slot{width:320px;height:100px}}
 .ad-band[data-ad-state="off"]{display:none}
 .ad-preview .ad-band[data-ad-state="off"]{display:block}
+
+
+/* Logo lockup: preserve the complete symbol on narrow mobile headers. */
+.logo-lockup { width:clamp(150px,44vw,190px); height:auto; max-height:48px; object-fit:contain; object-position:left center; flex:none; }
+@media (min-width:421px) { .logo-lockup { width:clamp(190px,19vw,250px); max-height:58px; } }
+.brand:has(.logo-lockup) { min-width:0; flex:0 1 auto; }
