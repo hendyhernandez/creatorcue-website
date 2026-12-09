@@ -139,15 +139,19 @@ def static_checks():
                 target = out_file(path) if base == "" else local_target(base, path)
                 if target and target.exists() and frag and f'id="{frag}"' not in target.read_text():
                     fail(f"{path}: link {href} points to a missing anchor")
-    # legal texts byte-for-byte equal to main
+    # CreatorCue app legal text stays byte-for-byte identical to main. The separate
+    # NextFrame Studio website-policy section may be updated independently.
     for name in ("privacy", "terms", "delete-account"):
         orig = subprocess.run(["git", "show", f"origin/main:{name}.html"], cwd=ROOT, capture_output=True, text=True).stdout
         o = orig[orig.index('<main id="main">') + 16:orig.index("</main>")]
         new = (ROOT / f"{name}.html").read_text()
+        if name == "privacy":
+            marker = '<section class="wrap doc website-policy"'
+            o = o.split(marker, 1)[0]
         if o not in new:
-            fail(f"{name}.html: legal content differs from main")
+            fail(f"{name}.html: CreatorCue legal content differs from main")
         else:
-            notes.append(f"{name}.html: legal content identical to main ({len(o)} bytes)")
+            notes.append(f"{name}.html: CreatorCue legal content identical to main ({len(o)} bytes)")
     # account deletion link
     for f in ("delete-account.html", "id/delete-account/index.html"):
         if "https://creatorcue-46aad.web.app/delete-account" not in (ROOT / f).read_text():
