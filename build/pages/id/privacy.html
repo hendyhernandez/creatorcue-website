@@ -1,0 +1,82 @@
+<div class="legal-page">
+{{bg:legal:d}}
+<div class="doc-head">
+  <div class="wrap">
+    {{crumbs}}
+    <h1>Kebijakan Privasi</h1>
+    <p>Cara CreatorCue menangani informasi Anda: apa yang tetap di ponsel, apa yang disimpan server kami, dan pilihan yang Anda miliki.</p>
+    <div class="doc-meta"><span>Berlaku 28 November 2026</span><span>NextFrame Studio, Australia</span></div>
+  </div>
+</div>
+<div class="wrap doc">
+  <nav class="toc" aria-labelledby="toc-title">
+    <h2 id="toc-title">Di halaman ini</h2>
+    <ol>
+      <li><a href="#ringkasan">Ringkasan</a></li>
+      <li><a href="#akun">Akun Anda</a></li>
+      <li><a href="#ponsel">Yang tetap di ponsel</a></li>
+      <li><a href="#server">Data di server</a></li>
+      <li><a href="#vault">My Vault</a></li>
+      <li><a href="#dukungan">Dukungan dan iklan</a></li>
+      <li><a href="#retensi">Berapa lama disimpan</a></li>
+      <li><a href="#hak">Penghapusan dan hak Anda</a></li>
+      <li><a href="#kontak">Kontak</a></li>
+    </ol>
+  </nav>
+  <article class="prose">
+    <p class="translation-note">Ini ringkasan dalam Bahasa Indonesia untuk memudahkan Anda. <strong>Versi bahasa Inggris adalah versi yang berlaku</strong> dan memuat semua detail: <a href="{{url:privacy:en}}" hreflang="en" lang="en">Privacy Policy (English)</a>.</p>
+
+    <h2 id="ringkasan">Ringkasan</h2>
+    <p>CreatorCue adalah kamera teleprompter. Naskah dan rekaman Anda dibuat dan disimpan <strong>di ponsel Anda</strong>. Server kami, di Google Cloud di Sydney, Australia, menyimpan yang diperlukan untuk akun dan jatah rekaman Anda, pemeriksaan Premium, file yang Anda pilih untuk My Vault, dan percakapan dukungan Anda. Kami tidak menjual data pribadi, tidak memakai SDK analitik atau pelacakan, dan tidak menggunakan file atau pesan Anda untuk iklan, pembuatan profil, atau melatih model AI.</p>
+    <p>Kebijakan ini berlaku untuk aplikasi Android CreatorCue dan website ini. CreatorCue diterbitkan oleh NextFrame Studio, developer perorangan yang berbasis di Australia.</p>
+
+    <h2 id="akun">Akun Anda</h2>
+    <ul>
+      <li>Anda masuk dengan Google, atau dengan alamat email dan kata sandi, melalui Firebase Authentication (layanan Google).</li>
+      <li>Untuk merekam di paket gratis, alamat email Anda harus terverifikasi.</li>
+      <li>Firebase Authentication menyimpan alamat email, metode masuk, dan tanggal akun Anda; jika masuk dengan Google, juga dapat menyimpan nama tampilan dan tautan foto profil. Google dapat memproses data ini di luar Australia.</li>
+    </ul>
+
+    <h2 id="ponsel">Yang tetap di ponsel</h2>
+    <ul>
+      <li>Naskah, pengaturan prompt, dan preferensi disimpan di penyimpanan pribadi aplikasi dan tidak diunggah. Anda bisa mengekspor cadangan ke file pilihan Anda.</li>
+      <li>Rekaman disimpan ke folder Movies/CreatorCue sehingga muncul di Galeri, dan tidak diunggah kecuali Anda menambahkannya ke My Vault.</li>
+      <li>Aplikasi menyimpan waktu terakhir Google Play mengonfirmasi Premium Anda, sehingga Anda tetap bisa merekam offline hingga 72 jam.</li>
+    </ul>
+
+    <h2 id="server">Data di server</h2>
+    <p>Database, penyimpanan file, dan fungsi server kami berada di Google Cloud di Sydney, Australia.</p>
+    <ul>
+      <li><strong>Jatah rekaman gratis:</strong> agar setiap akun mendapat jatah yang sama dan tidak bisa dipakai ulang dengan membuat akun baru, server menyimpan kunci acak yang dibuat dari email Anda (bukan email Anda), jumlah rekaman bulanan termasuk bonus dan rekaman gagal yang dikembalikan, tanggal akun, zona waktu, dan kunci perangkat acak yang dipakai bulan itu. Catatan ini tidak berisi alamat email atau ID akun Anda.</li>
+      <li><strong>Premium:</strong> aplikasi mengirim token pembelian Google Play ke server kami untuk memeriksa langganan. Kami menyimpan token itu selama terhubung ke akun Anda, beserta status, paket, tanggal berakhir, dan perpanjangan otomatisnya, dan memeriksanya ke Google Play sekitar sekali sehari. Kami tidak pernah menerima data kartu atau bank Anda.</li>
+      <li><strong>Rekaman bonus dari iklan:</strong> pada paket gratis, Google AdMob memberi tahu server kami secara langsung saat iklan berhadiah selesai ditonton, lalu server menambahkan satu rekaman bonus. Hingga 5 per hari; bonus berlaku sampai akhir bulan. Premium tanpa iklan.</li>
+    </ul>
+
+    <h2 id="vault">My Vault</h2>
+    <p>Penyimpanan cloud pribadi opsional. Hanya foto dan video yang Anda pilih dengan pemilih foto Android yang diunggah. Pengguna lain tidak bisa melihatnya. Administrator CreatorCue yang berwenang hanya dapat melihatnya untuk dukungan teknis, keamanan, penanganan laporan, atau kewajiban hukum; setiap tampilan dicatat beserta alasannya, dan administrator tidak bisa mengubah atau menghapus file Anda. Batasnya 2.000 file per akun, 500 MiB per file, total 1 GiB.</p>
+
+    <h2 id="dukungan">Dukungan dan iklan</h2>
+    <ul>
+      <li>Percakapan dukungan menyimpan pesan, alamat email Anda (agar kami bisa membalas), dan opsional versi aplikasi serta model perangkat. Anda bisa melampirkan hingga 3 screenshot per percakapan, masing-masing hingga 10 MiB.</li>
+      <li>Pada paket gratis, aplikasi menampilkan iklan dari Google AdMob, yang SDK-nya dapat memproses pengenal perangkat seperti ID iklan, alamat IP, perkiraan lokasi, interaksi iklan, dan diagnostik. Jika diwajibkan, aplikasi meminta persetujuan Anda melalui alat persetujuan Google sebelum iklan yang dipersonalisasi ditampilkan.</li>
+      <li>Penyedia layanan yang kami pakai: Firebase Authentication, Google Cloud (Firestore, Storage, Functions) di Sydney, Google Play Billing, dan Google AdMob.</li>
+    </ul>
+
+    <h2 id="retensi">Berapa lama disimpan</h2>
+    <ul>
+      <li>Akun: sampai Anda menghapusnya.</li>
+      <li>File My Vault: sampai Anda menghapusnya atau menghapus akun.</li>
+      <li>Percakapan dukungan dan screenshot: 12 bulan setelah aktivitas terakhir, atau saat Anda menghapus akun.</li>
+      <li>Catatan jatah rekaman dan Premium: dihapus otomatis paling lambat 12 bulan setelah pembaruan terakhir. Token pembelian dihapus saat Anda menghapus akun.</li>
+      <li>Catatan akses administrator: hingga 12 bulan. Log server: sekitar 30 hari.</li>
+    </ul>
+
+    <h2 id="hak">Penghapusan dan hak Anda</h2>
+    <p>Hapus akun di aplikasi (Settings → Delete account) atau melalui halaman web yang dijelaskan di <a href="{{url:delete}}">Hapus akun Anda</a>. Menghapus akun tidak membatalkan langganan Google Play.</p>
+    <p>Tergantung tempat tinggal Anda, Anda mungkin berhak mengakses, memperbaiki, atau menghapus informasi pribadi, menolak pemrosesan, meminta salinan, atau menarik persetujuan. Tulis ke {{email}}. CreatorCue tidak ditujukan untuk anak di bawah 13 tahun.</p>
+
+    <h2 id="kontak">Kontak</h2>
+    <p>NextFrame Studio (developer perorangan, Australia)<br>Email: {{email}}</p>
+  </article>
+</div>
+</div>

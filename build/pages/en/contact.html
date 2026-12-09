@@ -1,0 +1,54 @@
+<section class="page-hero" aria-labelledby="page-title">
+  {{bg:contact:a}}
+  <div class="wrap">
+    {{crumbs}}
+    <h1 id="page-title">Contact</h1>
+    <p class="lead">Tell us about your business and what you'd like to make. We read every message.</p>
+  </div>
+</section>
+
+<section class="section" aria-label="Get in touch" style="padding-top:clamp(24px,4vw,48px)">
+  <div class="wrap contact-grid">
+    <form class="form glass" id="enquiry" action="mailto:support@nextframestudio.online" method="post" enctype="text/plain"
+          data-to="support@nextframestudio.online" data-subject="Project enquiry" data-opening="Opening your email app with the message ready to send…"
+          data-l-name="Name" data-l-email="Email" data-l-company="Business" data-l-topic="About">
+      <h2>Business enquiry</h2>
+      <p class="form-note">This form opens your email app with your message filled in. Nothing is sent until you press send there.</p>
+      <div class="field-row">
+        <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="f-email">Your email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+      </div>
+      <div class="field"><label for="f-company">Business name <span class="hint">(optional)</span></label><input id="f-company" name="company" autocomplete="organization"></div>
+      <div class="field">
+        <label for="f-topic">What can we help with?</label>
+        <select id="f-topic" name="topic">
+          <option>Digital promotion &amp; marketing</option>
+          <option>Product design</option>
+          <option>Video production</option>
+          <option>Photography</option>
+          <option>Creative &amp; technology solutions</option>
+          <option>Something else</option>
+          <option>CreatorCue support</option>
+        </select>
+      </div>
+      <div class="field"><label for="f-message">Your message</label><textarea id="f-message" name="message" required placeholder="What are you planning, and when would you like it ready?"></textarea></div>
+      <div><button class="btn btn-primary" type="submit">Write the email {{arrow}}</button></div>
+      <p class="form-status" role="status" aria-live="polite"></p>
+    </form>
+
+    <aside class="direct glass" aria-labelledby="direct-title">
+      {{frame}}
+      <h2 id="direct-title">Email us directly</h2>
+      <a class="mail" href="mailto:support@nextframestudio.online">support@nextframestudio.online</a>
+      <p class="muted" style="margin:0">For business enquiries and CreatorCue support.</p>
+      <h3 class="kicker" style="margin:10px 0 0">Helpful to include</h3>
+      <ul>
+        <li>What your business does and who it serves</li>
+        <li>What you'd like to make, and where it will be used</li>
+        <li>Your timing and any budget range</li>
+        <li>Links to anything you like the look of</li>
+      </ul>
+      <p class="fine" style="margin:0">Need help with the CreatorCue app? See <a href="{{url:creatorcue#support}}">CreatorCue support</a> or <a href="{{url:delete}}">how to delete your account</a>.</p>
+    </aside>
+  </div>
+</section>

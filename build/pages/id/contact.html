@@ -1,0 +1,54 @@
+<section class="page-hero" aria-labelledby="page-title">
+  {{bg:contact:a}}
+  <div class="wrap">
+    {{crumbs}}
+    <h1 id="page-title">Kontak</h1>
+    <p class="lead">Ceritakan tentang bisnis Anda dan apa yang ingin Anda buat. Kami membaca setiap pesan.</p>
+  </div>
+</section>
+
+<section class="section" aria-label="Hubungi kami" style="padding-top:clamp(24px,4vw,48px)">
+  <div class="wrap contact-grid">
+    <form class="form glass" id="enquiry" action="mailto:support@nextframestudio.online" method="post" enctype="text/plain"
+          data-to="support@nextframestudio.online" data-subject="Pertanyaan proyek" data-opening="Membuka aplikasi email Anda dengan pesan yang siap dikirim…"
+          data-l-name="Nama" data-l-email="Email" data-l-company="Bisnis" data-l-topic="Tentang">
+      <h2>Pertanyaan bisnis</h2>
+      <p class="form-note">Formulir ini membuka aplikasi email Anda dengan pesan yang sudah terisi. Tidak ada yang terkirim sampai Anda menekan kirim di sana.</p>
+      <div class="field-row">
+        <div class="field"><label for="f-name">Nama Anda</label><input id="f-name" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="f-email">Email Anda</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+      </div>
+      <div class="field"><label for="f-company">Nama bisnis <span class="hint">(opsional)</span></label><input id="f-company" name="company" autocomplete="organization"></div>
+      <div class="field">
+        <label for="f-topic">Apa yang bisa kami bantu?</label>
+        <select id="f-topic" name="topic">
+          <option>Promosi &amp; pemasaran digital</option>
+          <option>Desain produk</option>
+          <option>Produksi video</option>
+          <option>Fotografi</option>
+          <option>Solusi kreatif &amp; teknologi</option>
+          <option>Hal lain</option>
+          <option>Dukungan CreatorCue</option>
+        </select>
+      </div>
+      <div class="field"><label for="f-message">Pesan Anda</label><textarea id="f-message" name="message" required placeholder="Apa yang sedang Anda rencanakan, dan kapan Anda ingin selesai?"></textarea></div>
+      <div><button class="btn btn-primary" type="submit">Tulis emailnya {{arrow}}</button></div>
+      <p class="form-status" role="status" aria-live="polite"></p>
+    </form>
+
+    <aside class="direct glass" aria-labelledby="direct-title">
+      {{frame}}
+      <h2 id="direct-title">Email kami langsung</h2>
+      <a class="mail" href="mailto:support@nextframestudio.online">support@nextframestudio.online</a>
+      <p class="muted" style="margin:0">Untuk pertanyaan bisnis dan dukungan CreatorCue.</p>
+      <h3 class="kicker" style="margin:10px 0 0">Sebaiknya disertakan</h3>
+      <ul>
+        <li>Apa yang dilakukan bisnis Anda dan siapa pelanggannya</li>
+        <li>Apa yang ingin Anda buat, dan di mana akan digunakan</li>
+        <li>Jadwal Anda dan kisaran anggaran, jika ada</li>
+        <li>Tautan ke contoh tampilan yang Anda sukai</li>
+      </ul>
+      <p class="fine" style="margin:0">Butuh bantuan dengan aplikasi CreatorCue? Lihat <a href="{{url:creatorcue#support}}">dukungan CreatorCue</a> atau <a href="{{url:delete}}">cara menghapus akun</a>.</p>
+    </aside>
+  </div>
+</section>
