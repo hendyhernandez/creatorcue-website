@@ -786,3 +786,15 @@ ul, ol { margin: 0 0 1em; padding-left: 1.2em; }
 @media(max-width:760px){.ad-band-content .ad-slot{width:320px;height:100px}}
 .ad-band[data-ad-state="off"] { display:none; }
 .ad-preview .ad-band[data-ad-state="off"] { display:block; }
+
+/* Brand palette: midnight, electric cyan and silver */
+:root{--amber:#00bfff;--amber-deep:#0876df;--champagne:#c9d7e6;--champagne-hi:#f4f9ff;--line:rgba(0,191,255,.18);--metal:linear-gradient(100deg,#fff 0%,#b9c9d8 45%,#f7fbff 58%,#71869c 100%)}
+a:hover{color:#fff}
+.site-header{border-image:linear-gradient(90deg,transparent,rgba(0,191,255,.42) 50%,transparent) 1}
+.logo-lockup{display:block;width:clamp(190px,19vw,250px);height:auto;max-height:58px;object-fit:contain}
+.footer-logo{width:min(100%,300px);max-height:none}
+.ad-band-content{margin:28px auto}
+.ad-band-content .ad-slot{width:970px;height:90px}
+@media(max-width:760px){.ad-band-content .ad-slot{width:320px;height:100px}}
+.ad-band[data-ad-state="off"]{display:none}
+.ad-preview .ad-band[data-ad-state="off"]{display:block}
