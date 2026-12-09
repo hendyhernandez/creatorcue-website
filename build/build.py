@@ -445,7 +445,7 @@ def header(key, lang):
     return f'''<a class="skip" href="#main">{esc(t["skip"])}</a>
 <header class="site-header">
   <div class="wrap header-row">
-    <a class="brand" href="{url("home", lang)}" aria-label="{esc(t["home_label"])}">{LOGO}</a>
+    <a class="brand" href="{url("home", lang)}" aria-label="{esc(t["home_label"])}"><img class="logo-lockup" src="/assets/nextframe-logo.webp" alt="NextFrame Studio — Know More. See Beyond." width="760" height="210"></a>
     <nav class="nav" id="site-nav" aria-label="{esc(t["main_nav"])}"><ul>{"".join(nav)}</ul></nav>
     {switch}
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-open="{esc(t["menu"])}" data-close="{esc(t["close"])}"><span class="bars" aria-hidden="true"></span><span class="nav-toggle-text">{esc(t["menu"])}</span></button>
@@ -473,7 +473,7 @@ def footer(key, lang):
   <div class="footer-glow" aria-hidden="true"></div>
   <div class="wrap footer-grid">
     <div class="footer-brand">
-      <a class="brand" href="{url("home", lang)}" aria-label="{esc(t["home_label"])}">{logo_svg("lgf")}<span class="brand-word">NextFrame<span>Studio</span></span></a>
+      <a class="brand" href="{url("home", lang)}" aria-label="{esc(t["home_label"])}"><img class="logo-lockup footer-logo" src="/assets/nextframe-logo.webp" alt="NextFrame Studio — Know More. See Beyond." width="760" height="210"></a>
       <p>{esc(t["footer_blurb"])}</p>
       <p><a class="footer-email" href="mailto:{S.EMAIL}">{S.EMAIL}</a></p>
     </div>
@@ -497,7 +497,7 @@ def page(key, lang, bg_info):
         body = body.replace("</section>", "</section>" + ad_band(lang, "content"), 1)
     cls = f"page-{key}"
     return (f'<!DOCTYPE html>\n<html lang="{S.HTML_LANG[lang]}" class="no-js">\n{head(key, lang, bg_info, state.get("bg"))}\n'
-            f'<body class="{cls}">\n{header(key, lang)}\n{top}\n<main id="main">\n{body}\n</main>\n{footer(key, lang)}\n</body>\n</html>\n')
+            f'<body class="{cls}">\n{header(key, lang)}\n{top}\n<main id="main">\n{body}\n{content_ads}\n</main>\n{footer(key, lang)}\n</body>\n</html>\n')
 
 
 def page_404(bg_info):
