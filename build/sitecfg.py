@@ -12,7 +12,7 @@ HTML_LANG = {"en": "en", "id": "id"}
 
 # Google AdSense. Leave empty until the Owner has an approved AdSense account and a real ad unit.
 # While empty, no AdSense code is loaded and the slot takes no space (add ?ad-preview=1 to see where it sits).
-ADSENSE = {"client": "", "slot_top": ""}
+ADSENSE = {"client": "", "slot_top": "", "slot_content": ""}
 # Setting both values also publishes the prepared advertising disclosure in the website part of the Privacy Policy
 # (build/pages/<lang>/ads-disclosure-on.html) instead of the "no ads" text (ads-disclosure-off.html).
 
@@ -40,8 +40,7 @@ NAV = ("home", "services", "work", "products", "about", "insights", "contact")
 
 T = {
     "en": {
-        "nav": {"home": "Home", "services": "Services", "work": "Our Work", "products": "Products",
-                "about": "About Us", "insights": "Insights", "contact": "Contact"},
+        "nav": {"home": "Home", "services": "Services", "work": "Our Work", "products": "Products", "about": "About Us", "insights": "Insights", "contact": "Contact", "studio": "Studio", "promotion": "Digital promotion", "product_design": "Product design", "video": "Video production", "photography": "Photography", "technology": "Creative technology"},
         "skip": "Skip to content", "menu": "Menu", "close": "Close", "main_nav": "Main",
         "lang_label": "Language", "lang_name": "English", "other_lang_name": "Bahasa Indonesia",
         "ad_label": "Advertisement",
@@ -58,8 +57,7 @@ T = {
         "nf_home": "Go to the home page",
     },
     "id": {
-        "nav": {"home": "Beranda", "services": "Layanan", "work": "Karya Kami", "products": "Produk",
-                "about": "Tentang Kami", "insights": "Wawasan", "contact": "Kontak"},
+        "nav": {"home": "Beranda", "services": "Layanan", "work": "Karya Kami", "products": "Produk", "about": "Tentang Kami", "insights": "Wawasan", "contact": "Kontak", "studio": "Studio", "promotion": "Promosi digital", "product_design": "Desain produk", "video": "Produksi video", "photography": "Fotografi", "technology": "Teknologi kreatif"},
         "skip": "Langsung ke konten", "menu": "Menu", "close": "Tutup", "main_nav": "Utama",
         "lang_label": "Bahasa", "lang_name": "Bahasa Indonesia", "other_lang_name": "English",
         "ad_label": "Iklan",

@@ -759,3 +759,42 @@ ul, ol { margin: 0 0 1em; padding-left: 1.2em; }
   .contact-card .email, .direct .mail, .cta-band .mail, .footer-email { min-height: 44px; padding-block: 11px; }
 }
 @media (pointer: coarse), (max-width: 1099px) { .toc a { min-width: 44px; } }
+
+
+/* Original NextFrame Studio identity and dropdown navigation */
+.logo-lockup { display:block; width:clamp(190px,19vw,250px); height:auto; max-height:58px; }
+.brand { gap:0; }
+@media (max-width:420px) { .logo-lockup { width:clamp(150px,44vw,190px); max-height:48px; } }
+.nav > ul > li { position:relative; }
+.nav-dropdown details { position:relative; }
+.nav-dropdown summary { display:flex; align-items:center; gap:8px; list-style:none; cursor:pointer; padding:9px 12px; border-radius:10px; color:var(--muted); font-size:15px; font-weight:500; white-space:nowrap; }
+.nav-dropdown summary::-webkit-details-marker { display:none; }
+.nav-dropdown summary:hover,.nav-dropdown details[open] summary { color:var(--text); background:rgba(255,255,255,.05); }
+.nav-dropdown summary.is-current { color:#9af2ff; }
+.chevron { width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .2s; }
+.nav-dropdown details[open] .chevron { transform:rotate(225deg) translate(-1px,-1px); }
+.dropdown-menu { position:absolute; top:calc(100% + 10px); left:0; min-width:230px; display:grid!important; gap:3px!important; padding:10px!important; border:1px solid rgba(0,190,255,.25); border-radius:14px; background:rgba(5,10,20,.97); box-shadow:0 18px 55px rgba(0,0,0,.55); -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px); }
+.dropdown-menu a { padding:11px 12px!important; font-size:14px!important; border-radius:9px!important; color:#c7d5e4!important; }
+.dropdown-menu a:hover { background:rgba(0,190,255,.1)!important;color:#fff!important; }
+@media (max-width:1099px) {
+ .nav-dropdown summary { font:500 clamp(20px,5.8vw,28px)/1.2 var(--font-display); padding:13px 6px; border-bottom:1px solid rgba(255,255,255,.06); border-radius:0; color:var(--text); }
+ .dropdown-menu { position:static; min-width:0; margin:4px 0 12px 12px!important; padding:4px!important; border:0; border-left:1px solid rgba(0,190,255,.35); border-radius:0; background:transparent; box-shadow:none; }
+ .dropdown-menu a { font:500 16px/1.3 var(--font-text)!important; padding:10px 12px!important; border-bottom:0!important; }
+}
+.ad-band-content { margin:0; }
+.ad-band-content .ad-slot { width:970px;height:90px; }
+@media(max-width:760px){.ad-band-content .ad-slot{width:320px;height:100px}}
+.ad-band[data-ad-state="off"] { display:none; }
+.ad-preview .ad-band[data-ad-state="off"] { display:block; }
+
+/* Brand palette: midnight, electric cyan and silver */
+:root{--amber:#00bfff;--amber-deep:#0876df;--champagne:#c9d7e6;--champagne-hi:#f4f9ff;--line:rgba(0,191,255,.18);--metal:linear-gradient(100deg,#fff 0%,#b9c9d8 45%,#f7fbff 58%,#71869c 100%)}
+a:hover{color:#fff}
+.site-header{border-image:linear-gradient(90deg,transparent,rgba(0,191,255,.42) 50%,transparent) 1}
+.logo-lockup{display:block;width:clamp(190px,19vw,250px);height:auto;max-height:58px;object-fit:contain}
+.footer-logo{width:min(100%,300px);max-height:none}
+.ad-band-content{margin:28px auto}
+.ad-band-content .ad-slot{width:970px;height:90px}
+@media(max-width:760px){.ad-band-content .ad-slot{width:320px;height:100px}}
+.ad-band[data-ad-state="off"]{display:none}
+.ad-preview .ad-band[data-ad-state="off"]{display:block}
